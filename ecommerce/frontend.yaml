@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-demo
+  namespace: ecommerce-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend-demo
+  template:
+    metadata:
+      labels:
+        app: frontend-demo
+    spec:
+      serviceAccountName: ecommerce-sa-demo
+      containers:
+      - name: frontend
+        image: nexus-demo-svc:8081/frontend:latest
+        ports:
+        - containerPort: 3000
+        resources:
+          requests:
+            cpu: 50m
+            memory: 64Mi
+          limits:
+            cpu: 100m
+            memory: 128Mi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc-demo
+  namespace: ecommerce-demo
+spec:
+  selector:
+    app: frontend-demo
+  ports:
+  - port: 3000
+    targetPort: 3000

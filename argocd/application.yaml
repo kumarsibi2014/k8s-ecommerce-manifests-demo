@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: ecommerce-demo
+  namespace: devops-tools-demo
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/kumarsibi2014/k8s-ecommerce-manifests-demo.git
+    targetRevision: main
+    path: ecommerce
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: ecommerce-demo
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=false
