@@ -16,7 +16,7 @@ spec:
       serviceAccountName: ecommerce-sa-demo
       containers:
       - name: product-service
-        image: nexus-demo-svc:8081/product-service:latest
+        image: nexus-demo-svc.devops-tools-demo.svc.cluster.local:8082/product-service:latest
         ports:
         - containerPort: 5002
         resources:
