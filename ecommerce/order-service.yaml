@@ -16,7 +16,7 @@ spec:
       serviceAccountName: ecommerce-sa-demo
       containers:
       - name: order-service
-        image: nexus-demo-svc.devops-tools-demo.svc.cluster.local:8082/order-service:latest
+        image: 10.96.141.82:8082/order-service:latest
         ports:
         - containerPort: 5003
         resources:

@@ -16,7 +16,7 @@ spec:
       serviceAccountName: ecommerce-sa-demo
       containers:
       - name: api-gateway
-        image: nexus-demo-svc.devops-tools-demo.svc.cluster.local:8082/api-gateway:latest
+        image: 10.96.141.82:8082/api-gateway:latest
         ports:
         - containerPort: 8080
         resources:
